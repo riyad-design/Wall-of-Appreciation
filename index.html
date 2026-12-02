@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tembok Apresiasi</title>
+<meta name="description" content="Tempel pesan singkat di tembok bersama. Dibuat dengan HTML, CSS, dan JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wp" aria-hidden="true"></div>
+<div class="shell">
+  <header class="top">
+    <div>
+      <h1>Tembok Apresiasi</h1>
+      <p class="lead">Tulis satu pesan singkat untuk orang-orang yang bikin harimu lebih baik, lalu tempel di tembok.</p>
+    </div>
+    <button class="theme" id="theme" type="button">Mode terang</button>
+  </header>
+
+  <main class="layout">
+    <form class="pad" id="form" autocomplete="off" novalidate>
+      <h2>Tulis pesanmu</h2>
+      <label class="sr" for="msg">Isi pesan</label>
+      <textarea id="msg" maxlength="300" placeholder="Terima kasih sudah..."></textarea>
+      <div class="meta"><span>Maksimal 30 kata</span><span id="counter">0/30 kata</span></div>
+      <p id="err" role="alert"></p>
+      <div class="name"><label for="who">Dari:</label><input id="who" maxlength="24" placeholder="Anonim"></div>
+      <div class="moods" id="moods" role="radiogroup" aria-label="Suasana pesan"></div>
+      <div class="swatches" id="swatches" role="radiogroup" aria-label="Warna kertas"></div>
+      <button class="send" id="sendbtn" type="submit">Tempel di tembok</button>
+      <button class="cancel" id="cancel" type="button" hidden>Batal mengedit</button>
+      <p class="hint">Tips: tekan Ctrl+Enter untuk menempel cepat. Drafmu tersimpan otomatis.</p>
+    </form>
+
+    <section aria-label="Tembok pesan">
+      <div class="bar">
+        <h2 class="count" id="total" aria-live="polite"></h2>
+        <div class="chips" id="chips"></div>
+        <select class="sort" id="sort" aria-label="Urutkan pesan">
+          <option value="terbaru">Terbaru</option>
+          <option value="suka">Paling disukai</option>
+        </select>
+      </div>
+      <div class="tools">
+        <input class="search" id="q" type="search" placeholder="Cari pesan atau nama" aria-label="Cari pesan atau nama">
+        <button class="tbtn" id="wpbtn" type="button">Ganti wallpaper</button>
+        <input id="wpfile" type="file" accept="image/*" hidden>
+        <button class="tbtn" id="wpreset" type="button">Reset wallpaper</button>
+        <label class="dim">Redup <input id="dim" type="range" min="0" max="80" value="35"></label>
+        <button class="tbtn" id="rand" type="button">Sorot pesan acak</button>
+        <button class="tbtn" id="export" type="button">Ekspor</button>
+        <button class="tbtn" id="import" type="button">Impor</button>
+        <input id="impfile" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <div class="wall" id="wall"></div>
+    </section>
+  </main>
+
+  <p class="foot-note">Pesan tersimpan di browser kamu lewat localStorage, jadi tidak ikut terkirim ke mana pun. Kamu hanya bisa mengedit dan menghapus pesan yang kamu tulis sendiri.</p>
+</div>
+
+<div class="toast" id="toast" role="status" hidden><span id="toasttxt"></span><button type="button" id="undo">Urungkan</button></div>
+<script src="script.js"></script>
+</body>
+</html>
